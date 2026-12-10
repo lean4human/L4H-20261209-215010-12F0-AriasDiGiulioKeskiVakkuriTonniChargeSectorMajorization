@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The binder includes n = 0. Its empty sum equals zero, so the required total mass one excludes any state in that dimension.",
+      "clause": "finite-common-charge-domain",
+      "conclusion": "Each admissible pair supplies a full spectral comparison and a comparison on the same charge eigenspace for each qualifying integer charge.",
+      "definitions": "Fin n enumerates exactly the indices i with 0 ≤ i < n. The one function charge describes the common eigenspace decomposition of both states.",
+      "dependencies": "The target uses Mathlib natural and integer types, Fin n and real scalars. Section 6 gives the interpretation by charge eigenspaces.",
+      "hypotheses": "The vectors use the same index set and charge map. Their separate nonnegativity and normalization assumptions occur on the next two Lean lines.",
+      "nonvacuity": "Dimension one with its sole entry equal to one supplies admissible states, and a constant integer charge map supplies a common eigenspace.",
+      "quantifiers": "The outer universal binders range over every natural dimension, every integer charge map on its index set and both real vectors on that set.",
+      "scope_and_credit": "The finite spectral formulation uses the shared charge decomposition from Arias, Di Giulio, Keski-Vakkuri and Tonni, Eq. (6.1) and §7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero eigenvalues are allowed and retained by the spectral lists. A nonempty sector can carry zero mass and is subject to the positivity guards.",
+      "clause": "density-spectrum-hypotheses",
+      "conclusion": "These premises make both full lists unit-mass spectra and their filtered sums the probabilities of the respective charge outcomes.",
+      "definitions": "A real vector with all entries nonnegative and total mass one is a probability vector and gives the spectrum of a diagonal density operator.",
+      "dependencies": "The finite sums use BigOperators over Fin n in Mathlib. The filtering and normalization requirements appear in the other target clauses.",
+      "hypotheses": "Lean requires 0 ≤ r i and 0 ≤ s i for every index as well as two equalities to one. The common charge is the preceding single binder.",
+      "nonvacuity": "Both vectors can have their sole entry equal to one in dimension one, satisfying all four probability-vector premises simultaneously.",
+      "quantifiers": "For each of the two universally chosen vectors, nonnegativity is quantified over every index and the finite sum is fixed separately.",
+      "scope_and_credit": "These hypotheses translate the two density matrices in the paper’s question into finite spectra. Section 6 supplies the common charge interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated and zero entries remain in the list, so sort ties do not alter the spectrum or its prefix sums.",
+      "clause": "descending-full-spectrum",
+      "conclusion": "The resulting lists realize r and s with downward-arrow superscripts in the global majorization premise.",
+      "definitions": "List.ofFn enumerates all n vector entries, and mergeSort with the decision of b ≤ a puts them in nonincreasing order.",
+      "dependencies": "The definition uses Mathlib list enumeration, merge sort and the real order. No matrix-specific hypothesis is used in the sorting operation.",
+      "hypotheses": "The full spectrum uses no sector selection. The preceding probability-vector hypotheses supply real eigenvalues of total mass one.",
+      "nonvacuity": "A unit-mass vector of length one produces the descending list [1], with its sole entry present exactly once.",
+      "quantifiers": "The sentence defines the whole spectrum for either r or s, at every dimension admitted by the target.",
+      "scope_and_credit": "The descending whole-spectrum convention comes directly from Arias et al., §1 footnote 3, applied to the pair in the §7 question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A charge absent from the map has an empty contributing set and weight zero. An occupied eigenspace may also have zero state weight.",
+      "clause": "state-dependent-sector-weight",
+      "conclusion": "The definition yields each state’s own sector probability p_t(q), which supplies its own denominator in the normalized spectrum.",
+      "definitions": "The conditional sum adds t i precisely for charge i = q, which is the trace of the projection of a state onto that charge eigenspace.",
+      "dependencies": "The conditional finite sum uses the equal-charge test and contributes real zero on every unmatched index of Fin n.",
+      "hypotheses": "Nonnegative entries make the sector weight nonnegative. Two later premises require strict positivity of the two weights at the same q.",
+      "nonvacuity": "If all indices have the same charge and a state has mass one, that charge has weight one and its normalization is defined.",
+      "quantifiers": "The definition ranges over each integer q and applies separately to t = r and t = s with the same charge map.",
+      "scope_and_credit": "This is the spectral form of p(q) = Tr(Π_q ρ_A) from the explanation of Eq. (6.1) on pages 36–37.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Filtering uses the charge label alone, so zero entries retain their multiplicities. The final implication excludes charges where either weight vanishes.",
+      "clause": "normalized-sector-spectrum",
+      "conclusion": "The resulting lists have one coordinate per basis index of the shared charge eigenspace. Each has total sum one when its weight is positive.",
+      "definitions": "Lean filters Fin n with the shared charge map, divides every selected entry by the weight of the same vector at q, and sorts descending.",
+      "dependencies": "The normalization depends on chargeSectorWeight, enumeration of Fin n, division in the reals and the same descending merge sort.",
+      "hypotheses": "Strict positivity of both weights is required at the comparison site and makes both denominators genuine normalization factors.",
+      "nonvacuity": "A one-dimensional sector with positive weight in both states yields [1] on each side, so the normalized comparison is defined and attained.",
+      "quantifiers": "For each state and each integer charge of positive weight in that state, the sector spectrum lists every index labelled with that charge.",
+      "scope_and_credit": "Eq. (6.1) writes the unnormalized block as p(q)ρ_A(q) with unit trace for ρ_A(q). The registered comparison uses those normalized blocks.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero prefix is automatic, and the last prefix is equality for unit-mass inputs. Ties in the spectra are included through weak inequalities.",
+      "clause": "prefix-sum-majorization",
+      "conclusion": "The condition (y.take k).sum ≤ (x.take k).sum gives x majorizing y, the same direction as the displayed x-side greater-than-or-equal inequality.",
+      "definitions": "For descending x and y, the Lean relation compares the sum of y.take k to that of x.take k, and also asserts x.sum = y.sum.",
+      "dependencies": "List.take and List.sum implement finite prefix sums. Equal lengths and descending order follow from the list constructions used by the proposition.",
+      "hypotheses": "The two full lists have length n. The two block lists enumerate the same filtered index set. The constructors sort each list before use.",
+      "nonvacuity": "Equal descending spectra satisfy the prefix inequalities and total equality, as occurs for the same state on both sides.",
+      "quantifiers": "The prefix requirement ranges over every natural k from one through the length of the first list, which equals the length of the second list at both call sites.",
+      "scope_and_credit": "Section 1 footnote 3 compares the descending eigenvalue prefixes in this direction, and density matrices have the same total trace one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Charges with zero probability for either state have no required comparison. With one occupied charge of weight one on both sides, its sector coincides with the full spectrum.",
+      "clause": "sector-order-implication",
+      "conclusion": "The conclusion asserts normalized r-over-s majorization in every such q, with the same order of arguments as in the full-spectrum premise.",
+      "definitions": "Both uses of the prefix order receive descending lists. The left comparison uses full spectra and the right comparison uses normalized blocks at q.",
+      "dependencies": "The universal implication uses the four definitions in the frozen Target.lean. Its source interpretation links the §7 question to Eq. (6.1) and footnote 3.",
+      "hypotheses": "The state premises and full r-over-s majorization precede the sector quantifier. Each state’s own positive weight at q is a separate premise.",
+      "nonvacuity": "Identical nonempty states with a constant charge satisfy the global ordering and give a common positive weight, so the conditional target addresses actual comparisons.",
+      "quantifiers": "The quantifiers range over all n, one charge map, both real probability vectors and every integer q whose two state-specific weights are positive.",
+      "scope_and_credit": "Arias, Di Giulio, Keski-Vakkuri and Tonni ask about preservation in §7. TrureTuring issue #22533 fixes this sectorwise reading and the separately credited declaration refutes it.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b4c2d0c66da310839fb2054f2af6596ae2527019f98b7a53bea9f67c22e669c2",
+  "repository": "lean4human/L4H-20261209-215010-12F0-AriasDiGiulioKeskiVakkuriTonniChargeSectorMajorization",
+  "reviewer_operation": "site-review-64wUUnmpqUFCbtTamLrurhO1aULwkzFVK2KIeuv-52o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Target.lean agree on the dimension and shared charge domain, both probability-vector hypotheses, the descending full spectra, every sector weight and normalized spectrum, the prefix order including total equality, and the universal same-direction implication over charges of positive weight in both states. These clauses account for the complete registered finite-dimensional sectorwise reading of §7, Eq. (6.1) and footnote 3. The source authors posed the question, and the fixed upstream refutation is independently attributed.",
+  "source_digest": "85f81c90b6fe4e4ca369fbf2e9a7629d83918caa82af902f7bdae9049e918547",
+  "target_id": "proposition"
+}
