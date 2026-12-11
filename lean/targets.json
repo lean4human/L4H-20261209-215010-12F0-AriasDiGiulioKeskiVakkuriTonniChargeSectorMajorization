@@ -24,6 +24,30 @@
           "value": "该蕴含考察两个整体谱的主序能否决定两态在同一电荷条件下的主序。若扇区内有此主序，就能比较归一化块上的 Schur 凹量。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 0, the unit-mass premises fail. Zero eigenvalues stay in positive-weight blocks, while charges with either weight zero fall outside the comparison. A single positive one-dimensional sector has normalized spectrum [1].",
+        "correspondence": {
+          "conclusion": "For every integer charge satisfying both positivity conditions, the first state’s normalized descending sector spectrum would majorize that of the second, with the same prefix-sum direction and equal total mass.",
+          "correspondence": "Choose each state’s eigenvalues separately within each shared charge eigenspace and enumerate them using the same charge-labelled positions. This preserves the full spectra and both normalized block spectra with multiplicity. The frozen Lean filters those positions and divides each state by its own weight.",
+          "definitions": "Section 6, Eq. (6.1), models each charge block as its probability times a unit-trace state. Section 1 footnote 3 defines majorization by weak inequalities of descending eigenvalue prefix sums, with equal total trace for density matrices.",
+          "hypotheses": "The finite-dimensional spectral reading takes two nonnegative unit-mass real vectors on one Fin n and a single integer charge assignment. The whole spectrum of the first majorizes that of the second, and a compared charge has positive weight in both.",
+          "reviewer": "site-review-64wUUnmpqUFCbtTamLrurhO1aULwkzFVK2KIeuv-52o",
+          "scope": "The frozen proposition is the finite-dimensional spectral, sectorwise interpretation of the unnumbered §7 question. Its quantifiers concern all admissible finite states and their common positive-weight charges. The paper’s model-specific RG and quench questions have separate source coordinates.",
+          "source_statement": "Section 7, page 43, first paragraph under “Symmetry-resolved related issues” asks whether the majorization order of two density matrices survives their decomposition according to Eq. (6.1) and leaves that question for future investigation."
+        },
+        "dependencies": "Target.lean imports Mathlib and uses finite sums, list enumeration, filtering, sorting, prefix sums and the real order. The source anchors are §7 page 43, §6 Eq. (6.1) and §1 footnote 3.",
+        "domains": "Dimension is a natural number, index type is Fin n, charges are integers, and entries and weights are real. Both states are represented on a common finite charge-labelled index set.",
+        "evidence": {
+          "audit_sha256": "89a7143bd43bf190d790c86b9ab4cee75f1e0307a280dce4b7b39878a8e25eed",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b4c2d0c66da310839fb2054f2af6596ae2527019f98b7a53bea9f67c22e669c2"
+        },
+        "nonvacuity": "In dimension one with a common constant charge and both entries equal to one, the normalization, global majorization and both sector positivity premises all hold.",
+        "preparer": "site-publication-cee0e63dd0d90e13001d2e60393d748df1dba8ad",
+        "reviewer": "site-review-64wUUnmpqUFCbtTamLrurhO1aULwkzFVK2KIeuv-52o",
+        "source_sha256": "85f81c90b6fe4e4ca369fbf2e9a7629d83918caa82af902f7bdae9049e918547",
+        "target_digest": "73e2eabddf472bacbfefc88a9648379f67a65d3e6faf81e83a4ddffd096490a9"
+      },
       "source": {
         "authors": [
           "Raúl Arias",
@@ -37,7 +61,7 @@
         "revision": "cee0e63dd0d90e13001d2e60393d748df1dba8ad",
         "sha256": "85f81c90b6fe4e4ca369fbf2e9a7629d83918caa82af902f7bdae9049e918547"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "73e2eabddf472bacbfefc88a9648379f67a65d3e6faf81e83a4ddffd096490a9"
     }
   }
